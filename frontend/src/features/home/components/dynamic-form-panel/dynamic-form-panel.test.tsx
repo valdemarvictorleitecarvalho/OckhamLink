@@ -159,7 +159,9 @@ describe("DynamicFormPanel Component", () => {
     vi.useFakeTimers();
 
     const copyBtn = screen.getByTitle("Copy to clipboard");
-    expect(copyBtn.querySelector(".fa-copy")).toBeInTheDocument();
+    expect(
+      copyBtn.querySelector("svg[data-icon='copy'] path"),
+    ).toBeInTheDocument();
 
     await act(async () => {
       fireEvent.click(copyBtn);
@@ -168,12 +170,16 @@ describe("DynamicFormPanel Component", () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
       "https://ock.hm/no-qr",
     );
-    expect(copyBtn.querySelector(".fa-check")).toBeInTheDocument();
+    expect(
+      copyBtn.querySelector("svg[data-icon='check'] path"),
+    ).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(2000);
     });
 
-    expect(copyBtn.querySelector(".fa-copy")).toBeInTheDocument();
+    expect(
+      copyBtn.querySelector("svg[data-icon='copy'] path"),
+    ).toBeInTheDocument();
   });
 });

@@ -1,4 +1,5 @@
 import { useDynamicForm } from "./hooks/use-dynamic-form";
+import { CopyIcon } from "./copy-icon";
 import type { DynamicFormPanelProps } from "./@types";
 
 import "./dynamic-form-panel.css";
@@ -68,9 +69,7 @@ export const DynamicFormPanel = ({
                   onClick={handleCopy}
                   title="Copy to clipboard"
                 >
-                  <i
-                    className={`fa-solid ${copied ? "fa-check" : "fa-copy"}`}
-                  ></i>
+                  <CopyIcon copied={copied} />
                 </button>
               </div>
 
