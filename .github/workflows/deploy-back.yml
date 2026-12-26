@@ -20,6 +20,8 @@ permissions:
 
 jobs:
   deploy:
+    # The servers are off to avoid costs. Set the DEPLOY_ENABLED repository variable to 'true' to deploy again.
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:

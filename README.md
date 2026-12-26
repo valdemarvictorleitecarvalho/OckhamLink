@@ -35,7 +35,7 @@ On a phone the two panels are stacked.
 | Redis as the only database | The data is a counter and two keys per link | Durability depends on how Redis persists (locally, append-only file) |
 | Counter encoded with Sqids | Unique codes without retries | Codes follow a sequence, so they are not secrets |
 | Redirect made by the site | The short link and the app share one domain | One request more than a direct 302, and it needs JavaScript |
-| Backend deploy with Workload Identity | No Google Cloud key stored in GitHub | More setup on the first time |
+| Deploys with OpenID Connect (Workload Identity on Google Cloud, an IAM role on AWS) | No long-lived cloud key stored in GitHub | More setup on the first time |
 
 Keep in mind that there are limits I know about. Links do not expire, there is no rate limit, the QR code comes from an external service (api.qrserver.com), and two requests for the same new URL at the same moment can create two codes.
 
