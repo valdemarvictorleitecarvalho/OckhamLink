@@ -1,124 +1,69 @@
-<div align="center">
-  <img src=".github/assets/ockhamlink-banner.png" alt="OckhamLink Banner" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/cover-dark.svg"><img src=".github/assets/cover-light.svg" width="100%" alt="OckhamLink. Shave the excess, simplify the truth."></picture>
 
-  <h1>OckhamLink</h1>
-  
-  <p><strong>Shave the excess. Simplify the truth.</strong></p>
-  <p>A lightning-fast, highly reliable URL shortener and resolver.</p>
+<p align="center">
+  <a href="https://ockhamlink.vercel.app"><img src="https://img.shields.io/badge/Live_demo-c4122f?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"></a>
+  <a href="https://github.com/valdemarvictorleitecarvalho/OckhamLink/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/valdemarvictorleitecarvalho/OckhamLink/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=valdemarvictorleitecarvalho_OckhamLink"><img src="https://img.shields.io/sonar/coverage/valdemarvictorleitecarvalho_OckhamLink?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge" alt="Coverage"></a>
+</p>
 
-  <p>
-    <a href="https://github.com/valdemarvictorleitecarvalho/OckhamLink/actions"><img src="https://img.shields.io/github/actions/workflow/status/valdemarvictorleitecarvalho/OckhamLink/ci.yml?branch=main&style=for-the-badge&logo=github" alt="CI Status"></a>
-    <a href="https://sonarcloud.io/summary/new_code?id=valdemarvictorleitecarvalho_OckhamLink"><img src="https://img.shields.io/sonar/coverage/valdemarvictorleitecarvalho_OckhamLink?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge&logo=sonarcloud" alt="Coverage"></a>
-    <a href="https://sonarcloud.io/summary/new_code?id=valdemarvictorleitecarvalho_OckhamLink"><img src="https://img.shields.io/sonar/quality_gate/valdemarvictorleitecarvalho_OckhamLink?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge" alt="Quality Gate"></a>
-  </p>
-  
-  <p>
-    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-    <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS" />
-    <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
-    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  </p>
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-334252?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/React-334252?style=for-the-badge&logo=react&logoColor=white" alt="React"> <img src="https://img.shields.io/badge/Vite-334252?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/NestJS-334252?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS"> <img src="https://img.shields.io/badge/Redis-334252?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"> <img src="https://img.shields.io/badge/Docker-334252?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Google_Cloud-334252?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud">
+</p>
+
+OckhamLink is a URL shortener that also works the other way around, since a short link hides where it goes. You can paste a long URL and get a short one with its QR code, or paste a short link and see its destination before clicking it. The name comes from Ockham's razor, which shaves off whatever is in excess.
+
+## Screens
+
+<table><tr><td width="50%" align="center"><img src=".github/assets/screens/shorten.jpg" alt="Paste a long URL"><br><sub>Paste a long URL</sub></td><td width="50%" align="center"><img src=".github/assets/screens/shorten-filled.jpg" alt="Ready to shorten"><br><sub>Ready to shorten</sub></td></tr><tr><td width="50%" align="center"><img src=".github/assets/screens/shortened.jpg" alt="Short link with its QR code"><br><sub>Short link with its QR code</sub></td><td width="50%" align="center"><img src=".github/assets/screens/resolve.jpg" alt="The other side of the panel"><br><sub>The other side of the panel</sub></td></tr><tr><td width="50%" align="center"><img src=".github/assets/screens/resolved.jpg" alt="Destination shown before any click"><br><sub>Destination shown before any click</sub></td><td width="50%" align="center"><img src=".github/assets/screens/redirect-loading.jpg" alt="Opening a short link"><br><sub>Opening a short link</sub></td></tr><tr><td width="50%" align="center"><img src=".github/assets/screens/not-found.jpg" alt="A code that does not exist"><br><sub>A code that does not exist</sub></td><td></td></tr></table>
+
+On a phone the two panels are stacked.
+
+<table><tr><td width="33%" align="center"><img src=".github/assets/screens/mobile-shorten.jpg" alt="Shorten"><br><sub>Shorten</sub></td><td width="33%" align="center"><img src=".github/assets/screens/mobile-shortened.jpg" alt="Result"><br><sub>Result</sub></td><td width="33%" align="center"><img src=".github/assets/screens/mobile-resolve.jpg" alt="Resolve"><br><sub>Resolve</sub></td></tr></table>
+
+## How it works
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg"><img src=".github/assets/architecture-light.svg" width="100%" alt="Architecture of OckhamLink"></picture>
+
+1. The API validates the URL and looks it up in Redis, returning the existing code if that URL was already shortened.
+2. Otherwise it takes the next number from an atomic counter (`INCR`) and encodes it with Sqids, so two links never get the same code and there is no need to draw a random one and check for collisions.
+3. Opening a short link loads the site, which asks the API for the destination and then redirects the browser.
+
+## Decisions and trade-offs
+
+| Decision | Why | What it costs |
+| --- | --- | --- |
+| Redis as the only database | The data is a counter and two keys per link | Durability depends on how Redis persists (locally, append-only file) |
+| Counter encoded with Sqids | Unique codes without retries | Codes follow a sequence, so they are not secrets |
+| Redirect made by the site | The short link and the app share one domain | One request more than a direct 302, and it needs JavaScript |
+| Backend deploy with Workload Identity | No Google Cloud key stored in GitHub | More setup on the first time |
+
+Keep in mind that there are limits I know about. Links do not expire, there is no rate limit, the QR code comes from an external service (api.qrserver.com), and two requests for the same new URL at the same moment can create two codes.
+
+## Run it locally
+
+You only need Docker and Git.
+
+```bash
+git clone https://github.com/valdemarvictorleitecarvalho/OckhamLink.git
+cd OckhamLink
+docker compose up
+```
+
+The app opens at http://localhost:5173, the API at http://localhost:3000 and its Swagger page at http://localhost:3000/api.
+
+## Tests
+
+The frontend uses Vitest with Testing Library and the backend uses Jest with Supertest. Husky runs lint and commit message checks before each commit, and build and tests before each push.
+
+```bash
+npm ci --prefix backend && npm run test:cov --prefix backend
+npm ci --prefix frontend && npm run test:cov --prefix frontend
+```
+
+## How AI was used
+
+I wrote the application by hand. AI came in later, to help with this README and its images, a fix in the copy button and the tests for the app setup, the routes and the copy fallback.
 
 ---
 
-## 📖 Overview
-
-OckhamLink is a dual-purpose URL management platform. It allows users to instantly shave off excess characters from long URLs to create compact, elegant links with auto-generated QR Codes. Conversely, it acts as a security tool, allowing users to safely resolve and inspect unknown short links before clicking them.
-
-Engineered as a full-stack monorepo, the application guarantees extreme performance and zero collisions using an atomic Redis counter combined with Sqids, while the frontend provides a seamless, dynamically animated dual-pane interface powered by React and TanStack Query.
-
-## 🚀 Tech Stack
-
-**Frontend**
-- **Core**: React, TypeScript, Vite
-- **Data Fetching**: TanStack Query (React Query), Axios
-- **Testing**: Vitest, React Testing Library
-- **Styling**: CSS3 
-
-**Backend**
-- **Core**: NestJS, TypeScript
-- **Database/Cache**: Redis (ioredis)
-- **ID Generation**: Sqids (Collision-free, YouTube-like IDs)
-- **Testing**: Jest, Supertest
-
-**DevOps & Infra**
-- **Code Quality**: SonarCloud, ESLint, Prettier
-- **Git Hooks**: Husky (Pre-push verification)
-- **Containerization**: Docker & Docker Compose 
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-Before you begin, ensure you have the following installed on your machine:
-- [npm](https://docs.npmjs.com/)
-- [Docker](https://docs.docker.com/engine/install/) 
-- [Docker Compose](https://docs.docker.com/compose/install/)
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [NodeJS](https://nodejs.org/en/download)
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/YOUR_USERNAME/OckhamLink.git
-cd 
-
-# Install dependencies strictly using npm
-npm install
-```
-
-### 2. Spin up the Infrastructure
-
-Start the local Back, Front & Redis instances in the background:
-```bash
-docker-compose up -d
-```
-
-### 3. Run the Application
-
-Now frontend is running at localhost:5173/ and backend is running at localhost:3000/
-
-**API Documentation:** Once the server is running, access the interactive Swagger UI at http://localhost:3000/api (or your configured port).
-
-## 🏗️ Architecture & Project Structure
-
-This project is structured as a monorepo, housing both the frontend client and the backend API, sharing the same repository for unified CI/CD and versioning.
-```bash
-OckhamLink/
-├── frontend/           # React & Vite application (UI, TanStack Query, Vitest)
-├── backend/            # NestJS API (Shortener Logic, Redis integration, Jest)
-├── .github/workflows/  # CI/CD pipelines (SonarCloud analysis, Build verification)
-└── package.json        # Root configurations and Husky pre-push hooks
-```
-
-## 🧪 Testing Strategy
-
-We embrace "Shift-Left" quality mindset. To run tests locally:
-```bash
-# Run all tests and generate coverage reports for both sides
-npm run test:cov --prefix backend
-npm run test:cov --prefix frontend
-```
-
-**Husky & CI/CD**
-
-This project uses Husky to enforce quality. Before every git commit, a script automatically runs lint-staged and commitlint. Before every git push, a script automatically builds the application and runs the entire test suite. If tests fail, or the build breaks, the push is aborted.
-
-## 🤝 Contributing
-
-We follow a structured workflow to maintain the integrity of the monorepo:
-
-- **Branching**: Create a branch from main.
-- **Commits**: We use Conventional Commits. Husky will also lint your commit messages.
-- **Pre-commit Hooks**: Code formatting and Linting will run automatically upon committing.
-- **Pull Requests**: Open a PR against the main branch. The GitHub Actions CI will perform a SonarCloud scan. PRs will only be merged if the Quality Gate passes.
-- **Merge Strategy**: All PRs must be merged using Squash and Merge to maintain a linear history.
-
-**Documentation Rules**
-
-- **Swagger (@Api...)**: Strictly reserved for the infrastructure/http backend layer.
-- **TSDoc (/// or /** */)**: Used in all the project to provide context for complex business rules and relationships.
+<p align="center"><sub>Built by <a href="https://valdemarcarvalho.vercel.app/work/ockhamlink">Valdemar Carvalho</a></sub></p>
