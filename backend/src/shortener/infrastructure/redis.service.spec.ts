@@ -50,17 +50,17 @@ describe('RedisService', () => {
   });
 
   describe('onModuleDestroy', () => {
-    it('should call quit on the redis client', () => {
-      service.onModuleDestroy();
+    it('should call quit on the redis client', async () => {
+      await service.onModuleDestroy();
       expect(redisClient.quit).toHaveBeenCalledTimes(1);
     });
 
-    it('should safely execute even if quit throws an error', () => {
-      (redisClient.quit as jest.Mock).mockImplementationOnce(() => {
-        throw new Error('Connection abruptly closed');
-      });
+    it('should report a failure to quit to the caller', async () => {
+      (redisClient.quit as jest.Mock).mockRejectedValueOnce(
+        new Error('Connection abruptly closed'),
+      );
 
-      expect(() => service.onModuleDestroy()).toThrow(
+      await expect(service.onModuleDestroy()).rejects.toThrow(
         'Connection abruptly closed',
       );
       expect(redisClient.quit).toHaveBeenCalledTimes(1);

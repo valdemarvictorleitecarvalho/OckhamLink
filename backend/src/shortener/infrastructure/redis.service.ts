@@ -27,8 +27,8 @@ export class RedisService implements OnModuleDestroy {
   /**
    * Closes the Redis connection when the application shuts down.
    */
-  onModuleDestroy() {
-    this.client.quit();
+  async onModuleDestroy() {
+    await this.client.quit();
   }
 
   /**

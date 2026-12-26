@@ -4,7 +4,7 @@
     left: 0;
     width: 50%;
     height: 100%;
-    transition: all 0.6s ease-in-out;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out, z-index 0.6s ease-in-out;
 }
 
 .shorten-panel {
@@ -75,9 +75,7 @@
     object-fit: cover;
     background-color: var(--bg-sec);
     border: 3px solid var(--brand-purple);
-    animation: purple-pulse 2.5s infinite;
     margin-bottom: 0.5rem;
-    transition: scale 0.3s ease;
 }
 
 .brand-logo:hover {
@@ -174,7 +172,7 @@
     text-transform: uppercase;
     cursor: pointer;
     width: 100%;
-    transition: filter 0.3s, scale 0.1s, box-shadow 0.3s;
+    transition: filter 0.3s, box-shadow 0.3s;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
@@ -251,7 +249,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: scale 0.1s, filter 0.3s;
+    transition: filter 0.3s;
     flex-shrink: 0;
 }
 
@@ -282,10 +280,6 @@
     text-decoration-color: var(--text-primary);
 }
 
-.fade-in {
-    animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
 @keyframes fadeInScale {
     0% {
         opacity: 0;
@@ -307,5 +301,30 @@
 
     .shorten-panel[data-active="true"], .resolve-panel[data-active="true"] {
         translate: 0 100%;
+    }
+}
+
+/* Movement only for people who did not ask the system to reduce it. */
+@media (prefers-reduced-motion: no-preference) {
+    .form-container {
+        transition: translate 0.6s ease-in-out, opacity 0.6s ease-in-out, visibility 0.6s ease-in-out,
+            z-index 0.6s ease-in-out;
+    }
+
+    .brand-logo {
+        animation: purple-pulse 2.5s infinite;
+        transition: scale 0.3s ease;
+    }
+
+    .btn-primary {
+        transition: filter 0.3s, scale 0.1s, box-shadow 0.3s;
+    }
+
+    .btn-copy {
+        transition: scale 0.1s, filter 0.3s;
+    }
+
+    .fade-in {
+        animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 }

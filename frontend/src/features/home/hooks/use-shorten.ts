@@ -1,7 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiClient } from "@/shared/api/api-client";
 import { API_ENDPOINTS, ENV, EXTERNAL_API } from "@shared/@constants";
-import type { ShortenResponse } from "./@types";
 
 /**
  * Custom React Query hook for shortening a long URL.
@@ -15,7 +14,7 @@ import type { ShortenResponse } from "./@types";
 export const useShorten = () => {
   return useMutation({
     mutationFn: async (urlToShorten: string) => {
-      const { data: shortCode } = await apiClient.post<ShortenResponse>(
+      const { data: shortCode } = await apiClient.post<string>(
         API_ENDPOINTS.SHORTEN,
         {
           url: urlToShorten,

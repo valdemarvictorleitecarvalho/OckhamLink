@@ -66,7 +66,8 @@ export const useDynamicForm = ({ onSubmit }: UseDynamicFormProps) => {
       document.body.prepend(textArea);
 
       textArea.select();
-      document.execCommand("copy");
+      // Deprecated, but it is still the only way to copy on a plain HTTP page, where the Clipboard API is blocked.
+      document.execCommand("copy"); // NOSONAR
       textArea.remove();
 
       setCopied(true);
