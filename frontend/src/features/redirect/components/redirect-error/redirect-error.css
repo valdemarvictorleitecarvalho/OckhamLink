@@ -45,7 +45,7 @@
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-return-home:hover {
@@ -56,4 +56,11 @@
 
 .btn-return-home:active {
     scale: 0.98;
+}
+
+/* Movement only for people who did not ask the system to reduce it. */
+@media (prefers-reduced-motion: no-preference) {
+    .btn-return-home {
+        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+    }
 }
